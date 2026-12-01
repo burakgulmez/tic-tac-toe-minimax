@@ -80,7 +80,7 @@ const other = p => p === "X" ? "O" : "X";
 
 // Score from the point of view of `p`, who is about to move. +10-depth win, 0 draw, negative loss.
 function minimax(s, p) {
-  const k = s.join("") + p; if (memo.has(k)) return memo.get(k);
+  const k = s.map(v => v || "-").join("") + p; if (memo.has(k)) return memo.get(k);
   const w = winner(s); let best;
   if (w) best = w.p === p ? 10 : -10;
   else if (s.every(Boolean)) best = 0;
